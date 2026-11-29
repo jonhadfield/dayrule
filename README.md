@@ -71,5 +71,6 @@ Agent and contributor conventions: [`AGENTS.md`](AGENTS.md).
 ## Licence
 
 Source is published for transparency and companion development. Sign up at
-[dayrule.app](https://dayrule.app); the privacy notice, terms and ICO fee wait
-for a later product launch.
+[dayrule.app](https://dayrule.app). The privacy notice and terms are live;
+the ICO data-protection-fee self-assessment remains an owner action outside
+the app.
