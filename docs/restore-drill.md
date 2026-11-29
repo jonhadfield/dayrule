@@ -99,8 +99,8 @@ timestamp with Time Travel Assist / read-only queries, then restore
 
 | | |
 |---|---|
-| Date | 2026-10-17 |
-| Method | API: child of `main` at `parent_timestamp` ≈ T−1h |
-| Branch | `restore-drill-20261017-0956` (deleted after smoke) |
+| Date | 2026-11-29 |
+| Method | `neonctl branches create` child of `main` at parent ≈ T−1h (`2026-11-29T09:10:41Z`); 2h `expires_at` |
+| Branch | `restore-drill-20261129-1010` (`br-proud-truth-za9ehbnv`; deleted after smoke) |
 | Checks | Postgres 18 schema present; counts on `users` / `sessions` / `records`; local `GET /api/health` → `database: configured` |
 | Result | Pass |
