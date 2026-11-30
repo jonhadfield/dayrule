@@ -22,6 +22,7 @@ import { useUI } from '../../app/ui-state'
 import { DropTarget } from '../dnd/DropTarget'
 import type { DropAction } from '../dnd/types'
 import type { ListKey } from '../../ui/lists'
+import { AreaMenu, ProjectMenu } from './SidebarMenus'
 
 /** What dropping to-dos onto each fixed list does. */
 const LIST_DROPS: Record<ListKey, DropAction | undefined> = {
@@ -60,21 +61,22 @@ export function Sidebar() {
   )
 
   const projectLink = (p: Project) => (
-    <DropTarget
-      key={p.id}
-      id={`project:${p.id}`}
-      label={p.title || 'project'}
-      action={{ kind: 'move', target: { kind: 'project', projectId: p.id } }}
-    >
-      <Link
-        to="/project/$projectId"
-        params={{ projectId: p.id }}
-        className={rowClass}
+    <ProjectMenu key={p.id} projectId={p.id}>
+      <DropTarget
+        id={`project:${p.id}`}
+        label={p.title || 'project'}
+        action={{ kind: 'move', target: { kind: 'project', projectId: p.id } }}
       >
-        <Progress {...projectProgress(e, p.id)} />
-        <span className="truncate">{p.title || 'New Project'}</span>
-      </Link>
-    </DropTarget>
+        <Link
+          to="/project/$projectId"
+          params={{ projectId: p.id }}
+          className={rowClass}
+        >
+          <Progress {...projectProgress(e, p.id)} />
+          <span className="truncate">{p.title || 'New Project'}</span>
+        </Link>
+      </DropTarget>
+    </ProjectMenu>
   )
 
   const newProject = () => {
@@ -136,20 +138,25 @@ export function Sidebar() {
 
         {areas.map((a) => (
           <div key={a.id} className="mt-5 flex flex-col">
-            <DropTarget
-              id={`area:${a.id}`}
-              label={a.title || 'area'}
-              action={{ kind: 'move', target: { kind: 'area', areaId: a.id } }}
-            >
-              <Link
-                to="/area/$areaId"
-                params={{ areaId: a.id }}
-                className={`${rowClass} font-semibold`}
+            <AreaMenu areaId={a.id}>
+              <DropTarget
+                id={`area:${a.id}`}
+                label={a.title || 'area'}
+                action={{
+                  kind: 'move',
+                  target: { kind: 'area', areaId: a.id },
+                }}
               >
-                <Box size={18} className="text-text-secondary" />
-                <span className="truncate">{a.title || 'New Area'}</span>
-              </Link>
-            </DropTarget>
+                <Link
+                  to="/area/$areaId"
+                  params={{ areaId: a.id }}
+                  className={`${rowClass} font-semibold`}
+                >
+                  <Box size={18} className="text-text-secondary" />
+                  <span className="truncate">{a.title || 'New Area'}</span>
+                </Link>
+              </DropTarget>
+            </AreaMenu>
             {projects.filter((p) => p.areaId === a.id).map(projectLink)}
           </div>
         ))}
@@ -171,6 +178,7 @@ export function Sidebar() {
               align="start"
               sideOffset={4}
               className="z-50 min-w-44 rounded-[12px] border border-hairline bg-bg p-1 shadow-lg"
+              onContextMenu={(ev) => ev.preventDefault()}
             >
               <DropdownMenu.Item
                 className="cursor-default rounded-[6px] px-2 py-1.5 outline-none data-[highlighted]:bg-sidebar"
