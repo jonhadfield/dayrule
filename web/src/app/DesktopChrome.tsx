@@ -14,7 +14,7 @@ export function DesktopChrome() {
       aria-label="App"
       className="pointer-events-none absolute top-3 right-4 z-20 flex gap-1.5"
     >
-      <ChromeButton label="Lock (⇧⌘L)" onClick={() => void lock()}>
+      <ChromeButton label="Lock (⌘⇧L)" onClick={() => void lock()}>
         <Lock size={16} strokeWidth={2.25} />
       </ChromeButton>
       <ChromeButton label="Find (⌘F)" onClick={() => useUI.getState().find('')}>

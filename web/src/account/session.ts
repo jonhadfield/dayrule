@@ -34,11 +34,35 @@ export const useAccount = create<AccountState>(() => ({
 
 const set = (s: Partial<AccountState>) => useAccount.setState(s)
 
+/** Session-only: Lock now must not be undone by Stay unlocked on reload. */
+const MANUAL_LOCK_KEY = 'dayrule.manual-lock'
+
+function setManualLock(on: boolean): void {
+  try {
+    if (on) sessionStorage.setItem(MANUAL_LOCK_KEY, '1')
+    else sessionStorage.removeItem(MANUAL_LOCK_KEY)
+  } catch {
+    // Private mode / blocked storage: in-memory lock still works without reload.
+  }
+}
+
+function isManualLock(): boolean {
+  try {
+    return sessionStorage.getItem(MANUAL_LOCK_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 /** At start-up: unlocked from the device key, locked, or signed out. */
 export async function resume(): Promise<void> {
   const profile = (await profiles.get()) ?? null
   if (!profile) return set({ status: 'signed-out', profile: null })
-  if (profile.remember && (await keyring().unlockFromDevice(profile.userId))) {
+  if (
+    !isManualLock() &&
+    profile.remember &&
+    (await keyring().unlockFromDevice(profile.userId))
+  ) {
     return set({ status: 'unlocked', profile })
   }
   set({ status: 'locked', profile })
@@ -49,6 +73,7 @@ async function finishUnlock(profile: Omit<Profile, 'key'>, remember: boolean) {
   if (remember) await k.rememberDevice()
   else await k.forgetDevice(profile.userId)
   await profiles.save({ ...profile, remember })
+  setManualLock(false)
   set({ status: 'unlocked', profile: { key: 'current', ...profile, remember } })
 }
 
@@ -335,12 +360,14 @@ export async function recover(
 // Lock and sign out
 
 /**
- * Lock: forget the key and reload, which also wipes every decrypted to-do
- * from memory. The encrypted data stays on the device.
+ * Lock: forget the key in memory and show the unlock screen. Decrypted
+ * lists unmount with Gate. Stay unlocked is left alone for the next cold
+ * start, but a Lock now in this tab is not undone by reload (session flag).
  */
 export async function lock(): Promise<void> {
   await keyring().lock()
-  window.location.assign('/')
+  setManualLock(true)
+  set({ status: 'locked' })
 }
 
 /**
@@ -357,6 +384,7 @@ export async function signOut(): Promise<void> {
   if (profile) await keyring().forgetDevice(profile.userId)
   await keyring().lock()
   await profiles.clear()
+  setManualLock(false)
   window.location.assign('/')
 }
 

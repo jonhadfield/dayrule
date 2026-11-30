@@ -100,4 +100,34 @@ describe('startSync', () => {
     await waitFor('synced')
     expect(store.entities.todos[todo.id]?.title).toBe('Milk')
   })
+
+  it('broadcasts sync-paused on 401 and sync-resumed after sign-in', async () => {
+    if (typeof BroadcastChannel === 'undefined') return
+
+    const userId = 'u-broadcast'
+    const seen: string[] = []
+    const probe = new BroadcastChannel(`dayrule-sync-${userId}`)
+    probe.onmessage = (ev: MessageEvent<{ kind?: string }>) => {
+      if (ev.data?.kind) seen.push(ev.data.kind)
+    }
+
+    const auth = { ok: false }
+    const stop = startSync({
+      userId,
+      store: createEntityStore(),
+      db: stubDb(),
+      crypto,
+      net: transport(auth),
+    })
+    stops.push(stop)
+    stops.push(() => probe.close())
+
+    await waitFor('needs-sign-in')
+    await vi.waitFor(() => expect(seen).toContain('sync-paused'))
+
+    auth.ok = true
+    resumeSync()
+    await waitFor('synced')
+    await vi.waitFor(() => expect(seen).toContain('sync-resumed'))
+  })
 })
