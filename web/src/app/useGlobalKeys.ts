@@ -1,6 +1,7 @@
 import { withRepairs } from '../domain/repair'
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { lock } from '../account/session'
 import { closeEditor, startNewTodo } from '../features/todo/editing'
 import * as cmd from '../store/commands'
 import { useEntityStore } from './context'
@@ -159,7 +160,7 @@ export function useGlobalKeys() {
         case 'mod+s':
           if (ids.length) run(() => ui.openPanel('when'))
           return
-        case 'shift+mod+d':
+        case 'mod+shift+d':
           if (ids.length) run(() => ui.openPanel('deadline'))
           return
         case 'shift+t':
@@ -168,7 +169,7 @@ export function useGlobalKeys() {
         case 'shift+m':
           if (ids.length) run(() => ui.openPanel('move'))
           return
-        case 'shift+mod+c': {
+        case 'mod+shift+c': {
           const id = ids[0]
           if (!id) return
           return run(() => {
@@ -199,8 +200,10 @@ export function useGlobalKeys() {
           return
         case 'mod+z':
           return run(() => void store.undo())
-        case 'shift+mod+z':
+        case 'mod+shift+z':
           return run(() => void store.redo())
+        case 'mod+shift+l':
+          return run(() => void lock())
         case 'up':
         case 'down': {
           if (!visible.length || ui.editingId) return
