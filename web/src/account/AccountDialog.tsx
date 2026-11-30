@@ -801,6 +801,8 @@ function BackupCodes({
 function DevicesSection({ remember }: { remember: boolean }) {
   const [sessions, setSessions] = useState<DeviceSession[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [rememberBusy, setRememberBusy] = useState(false)
+  const [rememberError, setRememberError] = useState<string | null>(null)
   const load = () =>
     listSessions()
       .then(setSessions)
@@ -815,10 +817,19 @@ function DevicesSection({ remember }: { remember: boolean }) {
         <input
           type="checkbox"
           checked={remember}
-          onChange={(e) => void setRemember(e.target.checked)}
+          disabled={rememberBusy}
+          onChange={(e) => {
+            const next = e.target.checked
+            setRememberBusy(true)
+            setRememberError(null)
+            void setRemember(next)
+              .catch((err: unknown) => setRememberError(message(err)))
+              .finally(() => setRememberBusy(false))
+          }}
         />
         Stay unlocked on this device
       </label>
+      <ErrorText error={rememberError} />
       <PasskeyUnlock />
       <ErrorText error={error} />
       {sessions === null ? (
