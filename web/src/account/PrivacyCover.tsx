@@ -24,13 +24,18 @@ function useTabHidden(): boolean {
       typeof document !== 'undefined' && document.visibilityState === 'hidden',
   )
   useEffect(() => {
+    // visibilitychange covers tab switches; pagehide covers bfcache / app
+    // switcher snapshots where visibility may still read as "visible".
+    // pageshow clears after restore so the cover cannot stick.
     const sync = () => setHidden(document.visibilityState === 'hidden')
     const hide = () => setHidden(true)
     document.addEventListener('visibilitychange', sync)
     window.addEventListener('pagehide', hide)
+    window.addEventListener('pageshow', sync)
     return () => {
       document.removeEventListener('visibilitychange', sync)
       window.removeEventListener('pagehide', hide)
+      window.removeEventListener('pageshow', sync)
     }
   }, [])
   return hidden

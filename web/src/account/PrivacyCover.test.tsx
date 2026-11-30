@@ -34,12 +34,18 @@ describe('CoverWhenHidden', () => {
     expect(screen.queryByText('Dayrule')).toBeNull()
   })
 
-  it('covers on pagehide', () => {
-    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
+  it('covers on pagehide and clears on pageshow when visible', () => {
+    const vis = vi.spyOn(document, 'visibilityState', 'get')
+    vis.mockReturnValue('visible')
     render(<CoverWhenHidden />)
     act(() => {
       window.dispatchEvent(new Event('pagehide'))
     })
     expect(screen.getByText('Dayrule')).toBeVisible()
+    vis.mockReturnValue('visible')
+    act(() => {
+      window.dispatchEvent(new Event('pageshow'))
+    })
+    expect(screen.queryByText('Dayrule')).toBeNull()
   })
 })
