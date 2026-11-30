@@ -61,12 +61,14 @@ export function Sidebar() {
   )
 
   const projectLink = (p: Project) => (
-    <ProjectMenu key={p.id} projectId={p.id}>
-      <DropTarget
-        id={`project:${p.id}`}
-        label={p.title || 'project'}
-        action={{ kind: 'move', target: { kind: 'project', projectId: p.id } }}
-      >
+    <DropTarget
+      key={p.id}
+      id={`project:${p.id}`}
+      label={p.title || 'project'}
+      action={{ kind: 'move', target: { kind: 'project', projectId: p.id } }}
+    >
+      {/* Trigger must wrap a ref-forwarding element (Link), not DropTarget. */}
+      <ProjectMenu projectId={p.id}>
         <Link
           to="/project/$projectId"
           params={{ projectId: p.id }}
@@ -75,8 +77,8 @@ export function Sidebar() {
           <Progress {...projectProgress(e, p.id)} />
           <span className="truncate">{p.title || 'New Project'}</span>
         </Link>
-      </DropTarget>
-    </ProjectMenu>
+      </ProjectMenu>
+    </DropTarget>
   )
 
   const newProject = () => {
@@ -138,15 +140,15 @@ export function Sidebar() {
 
         {areas.map((a) => (
           <div key={a.id} className="mt-5 flex flex-col">
-            <AreaMenu areaId={a.id}>
-              <DropTarget
-                id={`area:${a.id}`}
-                label={a.title || 'area'}
-                action={{
-                  kind: 'move',
-                  target: { kind: 'area', areaId: a.id },
-                }}
-              >
+            <DropTarget
+              id={`area:${a.id}`}
+              label={a.title || 'area'}
+              action={{
+                kind: 'move',
+                target: { kind: 'area', areaId: a.id },
+              }}
+            >
+              <AreaMenu areaId={a.id}>
                 <Link
                   to="/area/$areaId"
                   params={{ areaId: a.id }}
@@ -155,8 +157,8 @@ export function Sidebar() {
                   <Box size={18} className="text-text-secondary" />
                   <span className="truncate">{a.title || 'New Area'}</span>
                 </Link>
-              </DropTarget>
-            </AreaMenu>
+              </AreaMenu>
+            </DropTarget>
             {projects.filter((p) => p.areaId === a.id).map(projectLink)}
           </div>
         ))}
