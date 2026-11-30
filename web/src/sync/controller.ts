@@ -57,9 +57,7 @@ interface TabChanges {
 }
 
 /** Cross-tab sync control (session expired / signed in again). */
-type TabControl =
-  | { kind: 'sync-paused' }
-  | { kind: 'sync-resumed' }
+type TabControl = { kind: 'sync-paused' } | { kind: 'sync-resumed' }
 
 type TabMessage = TabChanges | TabControl
 
