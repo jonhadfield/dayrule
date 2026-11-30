@@ -50,10 +50,21 @@ interface Options {
   net: SyncTransport
 }
 
-interface TabMessage {
+interface TabChanges {
   changes: Change[]
   /** The sender made these itself, so the leader should push them. */
   local: boolean
+}
+
+/** Cross-tab sync control (session expired / signed in again). */
+type TabControl =
+  | { kind: 'sync-paused' }
+  | { kind: 'sync-resumed' }
+
+type TabMessage = TabChanges | TabControl
+
+function isTabChanges(m: TabMessage): m is TabChanges {
+  return 'changes' in m && Array.isArray(m.changes)
 }
 
 /** Start syncing; returns a function that stops everything. */
@@ -66,6 +77,7 @@ export function startSync(o: Options): () => void {
   let running: Promise<void> | null = null
   let again = false
   const cleanups: (() => void)[] = []
+  let channel: BroadcastChannel | null = null
 
   const schedule = (delay: number) => {
     if (!leader || stopped || paused) return
@@ -100,6 +112,8 @@ export function startSync(o: Options): () => void {
         paused = true
         clearTimeout(timer)
         setState({ kind: 'needs-sign-in' })
+        // Followers otherwise stay on "Synced by another tab".
+        channel?.postMessage({ kind: 'sync-paused' } satisfies TabControl)
         return
       }
       if (err instanceof SyncBlockedError)
@@ -136,18 +150,31 @@ export function startSync(o: Options): () => void {
     timer = setTimeout(() => void poll(), pollDelay())
   }
   // ---- Tabs ---------------------------------------------------------------
-  const channel =
+  channel =
     typeof BroadcastChannel === 'undefined'
       ? null
       : new BroadcastChannel(`dayrule-sync-${o.userId}`)
   if (channel) {
     channel.onmessage = (ev: MessageEvent<TabMessage>) => {
+      const msg = ev.data
+      if (!isTabChanges(msg)) {
+        if (msg.kind === 'sync-paused') {
+          paused = true
+          clearTimeout(timer)
+          setState({ kind: 'needs-sign-in' })
+        } else if (msg.kind === 'sync-resumed') {
+          paused = false
+          if (leader) schedule(0)
+          else setState({ kind: 'other-tab' })
+        }
+        return
+      }
       const { changes } = incomingChanges(
         o.store.entities,
-        ev.data.changes.map(toIncoming),
+        msg.changes.map(toIncoming),
       )
       o.store.applyRemote(changes, 'tab')
-      if (ev.data.local) schedule(LOCAL_DEBOUNCE_MS)
+      if (msg.local) schedule(LOCAL_DEBOUNCE_MS)
     }
     cleanups.push(() => channel.close())
   }
@@ -160,7 +187,7 @@ export function startSync(o: Options): () => void {
         channel?.postMessage({
           changes,
           local: source === 'local',
-        } satisfies TabMessage),
+        } satisfies TabChanges),
       )
       if (source === 'local') schedule(LOCAL_DEBOUNCE_MS)
     }),
@@ -202,7 +229,9 @@ export function startSync(o: Options): () => void {
   function resume() {
     if (stopped) return
     paused = false
+    channel?.postMessage({ kind: 'sync-resumed' } satisfies TabControl)
     if (leader) schedule(0)
+    else setState({ kind: 'other-tab' })
   }
   resumeFn = resume
 
