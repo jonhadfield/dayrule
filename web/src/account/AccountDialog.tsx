@@ -1199,8 +1199,8 @@ function RemindersSection() {
       </div>
       {!canPush && (
         <p className="text-xs text-text-secondary">
-          Notifications aren’t available here. Use the Dayrule app for iPhone
-          or iPad, or add this site to your Home Screen in Safari.
+          Notifications aren’t available here. Use the Dayrule app for iPhone or
+          iPad, or add this site to your Home Screen in Safari.
         </p>
       )}
       {canPush && wantsPush && subscribed === false && (
