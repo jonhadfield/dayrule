@@ -1,26 +1,55 @@
 import { useId, type ReactNode } from 'react'
 
+const APP_STORE_URL = 'https://apps.apple.com/app/dayrule/id6821416873'
+
 /** Shared layout for the account screens. */
 export function AuthShell({
   title,
   subtitle,
+  productIntro = false,
   children,
 }: {
   title: string
   subtitle?: ReactNode
+  /** Short pitch + App Store / Help links for cold signed-out visits. */
+  productIntro?: boolean
   children: ReactNode
 }) {
   return (
     <main className="flex min-h-dvh items-start justify-center px-4 pt-[12vh] pb-10">
       <div className="w-full max-w-sm">
-        <p className="mb-6 font-serif text-[34px] font-semibold tracking-tight">
+        <p
+          className={`font-serif text-[34px] font-semibold tracking-tight ${productIntro ? 'mb-3' : 'mb-6'}`}
+        >
           Dayrule
         </p>
+        {productIntro && (
+          <p className="mb-8 text-sm text-text-secondary">
+            A calm task manager. Your lists are encrypted on this device before
+            they sync.
+          </p>
+        )}
         <h1 className="mb-1 font-serif text-xl font-semibold">{title}</h1>
         {subtitle && (
           <p className="mb-5 text-sm text-text-secondary">{subtitle}</p>
         )}
         {children}
+        {productIntro && (
+          <p className="mt-8 text-sm text-text-secondary">
+            <a
+              href={APP_STORE_URL}
+              className="text-accent hover:underline"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Apps for iPhone, iPad and Mac
+            </a>{' '}
+            on the App Store ·{' '}
+            <a href="/help" className="text-accent hover:underline">
+              How it works
+            </a>
+          </p>
+        )}
         <p className="mt-10 text-xs text-text-secondary">
           <a href="/help" className="hover:underline">
             Help
