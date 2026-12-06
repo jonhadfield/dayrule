@@ -504,7 +504,20 @@ function Devices() {
         to-do on two devices while offline, each change is kept where it doesn’t
         clash; where it does, the most recent wins.
       </P>
-      <H2>Install it like an app</H2>
+      <H2>Apps for iPhone, iPad and Mac</H2>
+      <P>
+        There are also Dayrule apps for iPhone, iPad and Mac. They use the same
+        account and the same end-to-end encryption — another way to open your
+        lists, not a different product. Get them on the{' '}
+        <a
+          className="text-accent underline"
+          href="https://apps.apple.com/app/dayrule/id6821416873"
+        >
+          App Store
+        </a>
+        .
+      </P>
+      <H2>Install this site like an app</H2>
       <List>
         <li>
           <strong>iPhone and iPad:</strong> in Safari, tap Share, then Add to
