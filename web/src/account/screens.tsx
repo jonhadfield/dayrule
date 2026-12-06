@@ -77,7 +77,7 @@ function SignIn({
       />
     )
   return (
-    <AuthShell title="Sign in">
+    <AuthShell title="Sign in" productIntro>
       <form
         onSubmit={run(async () =>
           setStep(await signIn(email, password, remember)),
@@ -365,6 +365,7 @@ function SignUp({ onCancel }: { onCancel: () => void }) {
       <AuthShell
         title="Create an account"
         subtitle="We’ll email a code, then show your recovery phrase."
+        productIntro
       >
         <form
           onSubmit={run(async () => {
@@ -396,6 +397,7 @@ function SignUp({ onCancel }: { onCancel: () => void }) {
       <AuthShell
         title="Check your email"
         subtitle={`We sent a 6-digit code to ${email}. It expires in 10 minutes.`}
+        productIntro
       >
         <form
           onSubmit={run(async () => {
@@ -431,6 +433,7 @@ function SignUp({ onCancel }: { onCancel: () => void }) {
       <AuthShell
         title="Choose a password"
         subtitle="Your password encrypts your to-dos on this device before anything is sent. We never see it and can’t reset it."
+        productIntro
       >
         <form
           onSubmit={run(async () => {
@@ -603,6 +606,7 @@ function Recover({ onCancel }: { onCancel: () => void }) {
       <AuthShell
         title="Reset your password"
         subtitle="Use your 24-word recovery phrase. Your to-dos stay encrypted with the same key; only the password changes."
+        productIntro
       >
         <form
           onSubmit={run(async () => {
