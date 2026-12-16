@@ -31,6 +31,8 @@ type Accounts struct {
 	Logger     *slog.Logger
 	// Passkeys serves passkeys as a second sign-in step; nil turns them off.
 	Passkeys *Passkeys
+	// OwnerNotifyEmail receives a redacted signup notice when set (OWNER_NOTIFY_EMAIL).
+	OwnerNotifyEmail string
 }
 
 const (
@@ -448,6 +450,10 @@ func (a *Accounts) register(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeErr(w, err)
 		return
+	}
+	if to := strings.TrimSpace(a.OwnerNotifyEmail); to != "" {
+		// Fail-open via a.send: signup must not depend on operator mail.
+		a.send(r.Context(), email.OwnerSignupNotify(to, email.RedactAddress(addr)))
 	}
 	token, err := a.startSession(r.Context(), w, userID, req.DeviceLabel)
 	if err != nil {
