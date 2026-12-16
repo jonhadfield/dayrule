@@ -137,13 +137,14 @@ func newAccounts(pool *pgxpool.Pool, logger *slog.Logger) (*httpapi.Accounts, er
 		return nil, err
 	}
 	return &httpapi.Accounts{
-		Store:      accounts,
-		Keys:       keys,
-		Email:      sender,
-		InviteOnly: os.Getenv("INVITE_ONLY") != "false", // decision 27: false opens signup
-		Now:        time.Now,
-		Logger:     logger,
-		Passkeys:   passkeys,
+		Store:            accounts,
+		Keys:             keys,
+		Email:            sender,
+		InviteOnly:       os.Getenv("INVITE_ONLY") != "false", // decision 27: false opens signup
+		Now:              time.Now,
+		Logger:           logger,
+		Passkeys:         passkeys,
+		OwnerNotifyEmail: strings.TrimSpace(os.Getenv("OWNER_NOTIFY_EMAIL")),
 	}, nil
 }
 

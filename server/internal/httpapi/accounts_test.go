@@ -42,6 +42,10 @@ type harness struct {
 }
 
 func newHarness(t *testing.T) *harness {
+	return newHarnessWithNotify(t, "")
+}
+
+func newHarnessWithNotify(t *testing.T, ownerNotify string) *harness {
 	t.Helper()
 	// Hermetic DNS for calendar/push SSRF checks (no real lookups in tests).
 	oldLookup := safehttp.Lookup
@@ -65,7 +69,7 @@ func newHarness(t *testing.T) *harness {
 		t.Fatal(err)
 	}
 	acc := &Accounts{Store: hs.store, Keys: keys, Email: hs.mail, InviteOnly: true,
-		Now: func() time.Time { return hs.now }, Passkeys: passkeys}
+		Now: func() time.Time { return hs.now }, Passkeys: passkeys, OwnerNotifyEmail: ownerNotify}
 	hs.records = store.Records{Accounts: hs.store}
 	errStore := store.ErrorReports{Pool: pool}
 	sync := &Sync{Accounts: acc, Store: hs.records, Errors: errStore, CronSecret: "cron-test-secret"}
@@ -192,6 +196,25 @@ func (hs *harness) signUp(addr string) account {
 
 // ---------------------------------------------------------------------------
 // Tests
+
+func TestOwnerSignupNotifyRedacted(t *testing.T) {
+	hs := newHarnessWithNotify(t, "ops@example.com")
+	_ = hs.signUp("Jonathan@Example.com")
+	m, ok := hs.mail.Last("ops@example.com")
+	if !ok {
+		t.Fatal("expected owner notify email")
+	}
+	if m.Subject != "New Dayrule signup" {
+		t.Fatalf("subject = %q", m.Subject)
+	}
+	const want = "j*******@example.com"
+	if !strings.Contains(m.Text, want) {
+		t.Fatalf("body %q missing redacted %q", m.Text, want)
+	}
+	if strings.Contains(strings.ToLower(m.Text), "jonathan@example.com") {
+		t.Fatalf("body leaked raw email: %q", m.Text)
+	}
+}
 
 func TestSignUpSignInAndSessions(t *testing.T) {
 	hs := newHarness(t)
