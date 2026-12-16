@@ -1,6 +1,6 @@
 module github.com/jonhadfield/dayrule/tools/things-export
 
-go 1.27.4
+go 1.27.5
 
 require (
 	howett.net/plist v1.0.1
