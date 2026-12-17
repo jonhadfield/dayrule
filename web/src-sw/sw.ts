@@ -44,10 +44,15 @@ registerRoute(
   }),
 )
 
-// The app's "Reload" button (src/app/pwa.ts).
+// The app's "Reload" button (src/app/pwa.ts): skipWaiting alone does not
+// take over open tabs, so controllerchange never fires and Reload looks
+// dead. Claim on activate so the page can reload into this worker.
 self.addEventListener('message', (e) => {
   if ((e.data as { type?: string } | null)?.type === 'SKIP_WAITING')
     void self.skipWaiting()
+})
+self.addEventListener('activate', (e) => {
+  e.waitUntil(self.clients.claim())
 })
 
 // A reminder: the push carries only an opaque id and the time.
