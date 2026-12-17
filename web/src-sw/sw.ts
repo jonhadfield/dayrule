@@ -10,6 +10,11 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
+import {
+  helpNavigation,
+  privacyNavigation,
+  termsNavigation,
+} from '../src/app/sw-navigation'
 import { readTitle } from '../src/reminders/titles'
 
 declare const self: ServiceWorkerGlobalScope & {
@@ -18,9 +23,24 @@ declare const self: ServiceWorkerGlobalScope & {
 
 precacheAndRoute(self.__WB_MANIFEST)
 cleanupOutdatedCaches()
+
+// Public pages are separate HTML entries (help.html / legal.html). Without
+// these routes the SPA fallback would serve index.html for /help, so a locked
+// vault showed Unlock instead of Help, and /help/<topic> looked like a
+// missing app route.
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL('/help.html'), {
+    allowlist: [helpNavigation],
+  }),
+)
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL('/legal.html'), {
+    allowlist: [privacyNavigation, termsNavigation],
+  }),
+)
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('/index.html'), {
-    denylist: [/^\/api\//],
+    denylist: [/^\/api\//, helpNavigation, privacyNavigation, termsNavigation],
   }),
 )
 
