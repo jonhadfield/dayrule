@@ -5,14 +5,17 @@ export function Terms() {
     <article>
       <H1>Terms</H1>
       <p className="mb-6 text-sm text-text-secondary">
-        Last updated 18 November 2026
+        Last updated 17 December 2026
       </p>
 
       <P>
         These are the terms for using Dayrule, a to-do app operated from the
         United Kingdom (contact:{' '}
-        <a className="text-accent underline" href="mailto:privacy@dayrule.app">
-          privacy@dayrule.app
+        <a
+          className="text-accent underline"
+          href="mailto:dayrule-feedback@lessknown.co.uk"
+        >
+          dayrule-feedback@lessknown.co.uk
         </a>
         ). By creating an account you agree to them.
       </P>
