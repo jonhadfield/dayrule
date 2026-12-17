@@ -124,7 +124,12 @@ function productionHeaders(): Record<string, string> {
 
 // https://vite.dev/config/
 export default defineConfig({
-  preview: { headers: productionHeaders() },
+  preview: {
+    headers: productionHeaders(),
+    // Same as `server.proxy`: e2e against vite preview (service worker) and
+    // local `pnpm preview` need the Go API.
+    proxy: { '/api': 'http://localhost:8080' },
+  },
   // Help and legal are separate entries so their copy stays out of the app’s
   // initial JS (decision 24) while every script remains SRI-covered (§10.7).
   build: {

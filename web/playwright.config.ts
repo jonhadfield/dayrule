@@ -9,7 +9,19 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: 'http://localhost:5199', trace: 'retain-on-failure' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+      testIgnore: /sw-public\.e2e\.ts/,
+    },
+    {
+      // Production build + service worker: DEV never registers our SW.
+      name: 'sw',
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173' },
+      testMatch: /sw-public\.e2e\.ts/,
+    },
+  ],
   webServer: [
     {
       command: './e2e/serve-api.sh',
@@ -24,6 +36,13 @@ export default defineConfig({
       reuseExistingServer: false,
       gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
       env: { ...process.env, DAYRULE_PWA_DEV: '1' },
+    },
+    {
+      command: 'pnpm build && pnpm exec vite preview --port 4173 --strictPort',
+      url: 'http://localhost:4173',
+      timeout: 300_000,
+      reuseExistingServer: !process.env.CI,
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
     },
   ],
 })
