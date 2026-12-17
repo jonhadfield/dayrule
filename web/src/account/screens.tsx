@@ -301,6 +301,9 @@ function ResetByEmail({
 export function Locked() {
   const profile = useAccount((s) => s.profile)
   const [password, setPassword] = useState('')
+  // Browsers ignore autocomplete=off on load; read-only until focus blocks
+  // password-manager fill that would undermine Lock.
+  const [passwordEditable, setPasswordEditable] = useState(false)
   const [remember, setRemember] = useState(profile?.remember ?? false)
   const { busy, error, run } = useSubmit()
   const hasPasskey = profile?.passkey !== undefined
@@ -314,21 +317,17 @@ export function Locked() {
           <Submit busy={busy}>Unlock with passkey</Submit>
         </form>
       )}
-      <form onSubmit={run(() => unlock(password, remember))}>
+      <form autoComplete="off" onSubmit={run(() => unlock(password, remember))}>
         <ErrorText error={error} />
-        <input
-          type="email"
-          autoComplete="username"
-          value={profile?.email ?? ''}
-          readOnly
-          hidden
-        />
         <Field
           label="Password"
           type="password"
-          autoComplete="current-password"
+          name="dayrule-unlock"
+          autoComplete="off"
           autoFocus={!hasPasskey}
           required
+          readOnly={!passwordEditable}
+          onFocus={() => setPasswordEditable(true)}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />

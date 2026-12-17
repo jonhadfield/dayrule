@@ -10,6 +10,11 @@ export const useAppUpdate = create<{ ready: boolean }>(() => ({ ready: false }))
 let waiting: ServiceWorker | null = null
 const HOUR = 60 * 60 * 1000
 
+/** Test-only: set the waiting worker `applyUpdate` will talk to. */
+export function __setWaitingForTests(worker: ServiceWorker | null): void {
+  waiting = worker
+}
+
 export function registerServiceWorker(): void {
   if (import.meta.env.DEV || !('serviceWorker' in navigator)) return
   window.addEventListener('load', () => {
@@ -46,13 +51,24 @@ export function registerServiceWorker(): void {
 
 /** Switch to the waiting version and reload into it. */
 export function applyUpdate(): void {
-  if (!waiting) return
-  navigator.serviceWorker.addEventListener(
-    'controllerchange',
-    () => location.reload(),
-    { once: true },
-  )
+  if (!waiting) {
+    location.reload()
+    return
+  }
+  let reloading = false
+  const reload = () => {
+    if (reloading) return
+    reloading = true
+    location.reload()
+  }
+  // Prefer controllerchange (fires once the new worker claims this tab).
+  navigator.serviceWorker.addEventListener('controllerchange', reload, {
+    once: true,
+  })
   waiting.postMessage({ type: 'SKIP_WAITING' })
+  // Waiting workers built before clients.claim never change the controller;
+  // still reload so the next load activates them.
+  window.setTimeout(reload, 400)
 }
 
 export const APP_VERSION: string = import.meta.env.VITE_APP_VERSION
