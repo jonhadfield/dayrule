@@ -66,6 +66,16 @@ export function ProjectMenu({
           </ContextMenu.Item>
           <ContextMenu.Item
             className={item}
+            onSelect={() =>
+              store.run('Not now', (d, env) =>
+                cmd.setWhen(d, env, [projectId], { kind: 'later' }),
+              )
+            }
+          >
+            Not now
+          </ContextMenu.Item>
+          <ContextMenu.Item
+            className={item}
             onSelect={() => {
               const todo = store.run('Convert to To-Do', (d, env) =>
                 cmd.convertProjectToTodo(d, env, projectId),
