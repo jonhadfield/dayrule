@@ -816,6 +816,7 @@ function DevicesSection({ remember }: { remember: boolean }) {
       <label className="mb-3 flex items-center gap-2 text-sm">
         <input
           type="checkbox"
+          className="size-4 accent-accent"
           checked={remember}
           disabled={rememberBusy}
           onChange={(e) => {

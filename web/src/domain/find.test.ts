@@ -47,6 +47,35 @@ describe('Quick Find', () => {
     w.area({ title: 'Old area', trashedAt: '2026-10-01T00:00:00Z' })
     expect(buildFinder(w.e, ctx).search('old')).toEqual([])
   })
+
+  it('finds untitled projects, areas and to-dos by the names on screen', () => {
+    const w = new World()
+    const area = w.area({ title: '' })
+    const project = w.project({ title: '', areaId: area.id })
+    const todo = w.todo({ title: '', projectId: project.id })
+    const f = buildFinder(w.e, ctx)
+
+    expect(f.search('New Project')[0]).toMatchObject({
+      kind: 'project',
+      title: 'New Project',
+      path: `/project/${project.id}`,
+      detail: 'Project in New Area',
+    })
+    expect(f.search('untitled project')[0]).toMatchObject({
+      kind: 'project',
+      path: `/project/${project.id}`,
+    })
+    expect(f.search('New Area')[0]).toMatchObject({
+      kind: 'area',
+      title: 'New Area',
+      path: `/area/${area.id}`,
+    })
+    expect(f.search('untitled area')[0]).toMatchObject({
+      kind: 'area',
+      path: `/area/${area.id}`,
+    })
+    expect(f.search('untitled').some((r) => r.todoId === todo.id)).toBe(true)
+  })
 })
 
 describe('homeOf', () => {

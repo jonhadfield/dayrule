@@ -1,4 +1,4 @@
-// Public Help/Privacy must stay off the SPA shell when a service worker
+// Public Help/Privacy/Terms must stay off the SPA shell when a service worker
 // controls the page (otherwise locked/signed-out screens "refresh" in place).
 
 import { expect, test, type Page } from '@playwright/test'
@@ -25,7 +25,7 @@ async function waitUntilControlled(page: Page) {
     .toBe(true)
 }
 
-test('Help and Privacy stay public under the service worker', async ({
+test('Help, Privacy and Terms stay public under the service worker', async ({
   page,
 }) => {
   await waitUntilControlled(page)
@@ -34,6 +34,14 @@ test('Help and Privacy stay public under the service worker', async ({
   await page.getByRole('link', { name: 'Privacy', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: 'Privacy', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toHaveCount(0)
+
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  await page.getByRole('link', { name: 'Terms', exact: true }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Terms', exact: true }),
   ).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Sign in' })).toHaveCount(0)
 
@@ -56,6 +64,14 @@ test('Help and Privacy stay public under the service worker', async ({
   await page.getByRole('link', { name: 'Privacy', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: 'Privacy', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Unlock' })).toHaveCount(0)
+
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Unlock' })).toBeVisible()
+  await page.getByRole('link', { name: 'Terms', exact: true }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Terms', exact: true }),
   ).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Unlock' })).toHaveCount(0)
 

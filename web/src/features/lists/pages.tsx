@@ -329,7 +329,12 @@ export function TrashPage() {
             className="flex min-h-[var(--row-height)] items-center gap-[var(--row-glyph-spacing)] border-b border-hairline hover:bg-sidebar/60"
           >
             <span className="min-w-0 flex-1 truncate text-text-secondary">
-              {i.title || 'Untitled'}
+              {i.title ||
+                (i.type === 'area'
+                  ? 'New Area'
+                  : i.type === 'project'
+                    ? 'New Project'
+                    : 'Untitled')}
               <span className="ml-2 text-xs">
                 {i.type === 'area'
                   ? 'Area'

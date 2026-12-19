@@ -54,11 +54,10 @@ export function homeOf(
   if (project)
     return {
       path: `/project/${project.id}`,
-      label: project.title || 'Untitled project',
+      label: project.title || 'New Project',
     }
   const area = t.areaId ? e.areas[t.areaId] : undefined
-  if (area)
-    return { path: `/area/${area.id}`, label: area.title || 'Untitled area' }
+  if (area) return { path: `/area/${area.id}`, label: area.title || 'New Area' }
   const start = effectiveStart(e, t)
   if (start === 'inbox') return { path: '/inbox', label: 'Inbox' }
   if (start === 'later') return { path: '/backlog', label: 'Not now' }
@@ -94,10 +93,11 @@ export function buildFinder(e: Entities, ctx: ListContext): Finder {
     docs.push({
       id: `area:${a.id}`,
       kind: 'area',
-      title: a.title || 'Untitled area',
+      title: a.title || 'New Area',
       detail: 'Area',
       path: `/area/${a.id}`,
-      text: a.title,
+      // Empty titles still match the sidebar name and "Untitled".
+      text: a.title || 'New Area Untitled area',
       notes: '',
       tags: '',
     })
@@ -108,10 +108,10 @@ export function buildFinder(e: Entities, ctx: ListContext): Finder {
     docs.push({
       id: `project:${p.id}`,
       kind: 'project',
-      title: p.title || 'Untitled project',
-      detail: area ? `Project in ${area.title || 'Untitled area'}` : 'Project',
+      title: p.title || 'New Project',
+      detail: area ? `Project in ${area.title || 'New Area'}` : 'Project',
       path: `/project/${p.id}`,
-      text: p.title,
+      text: p.title || 'New Project Untitled project',
       notes: p.notes ?? '',
       tags: p.tagIds.map((id) => e.tags[id]?.title ?? '').join(' '),
     })
@@ -125,7 +125,7 @@ export function buildFinder(e: Entities, ctx: ListContext): Finder {
       detail: home.label,
       path: home.path,
       todoId: t.id,
-      text: t.title,
+      text: t.title || 'Untitled',
       notes: t.notes,
       tags: t.tagIds.map((id) => e.tags[id]?.title ?? '').join(' '),
     })

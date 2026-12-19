@@ -3,6 +3,7 @@ import {
   Check,
   Ellipsis,
   Heading as HeadingIcon,
+  Hourglass,
   ListTodo,
   Trash2,
 } from 'lucide-react'
@@ -43,7 +44,7 @@ export function ProjectPage() {
       icon={
         <Progress
           {...progress}
-          className="w-8"
+          className="w-7"
           completed={project.status === 'completed'}
         />
       }
@@ -57,7 +58,7 @@ export function ProjectPage() {
               cmd.updateProject(d, env, project.id, { title: ev.target.value }),
             )
           }
-          className="w-full bg-transparent outline-none"
+          className="w-full bg-transparent outline-none placeholder:text-text-secondary"
         />
       }
       newTodo={{ placement: { list: 'project', projectId: project.id } }}
@@ -77,7 +78,7 @@ export function ProjectPage() {
             <DropdownMenu.Content
               align="end"
               sideOffset={4}
-              className="z-50 min-w-48 rounded-[12px] border border-hairline bg-bg p-1 shadow-lg"
+              className="z-50 min-w-[200px] rounded-[12px] border border-hairline bg-bg p-1 text-sm shadow-lg"
             >
               <DropdownMenu.Item
                 className={menuItem}
@@ -110,6 +111,16 @@ export function ProjectPage() {
                 {project.status === 'open'
                   ? 'Complete Project'
                   : 'Reopen Project'}
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                className={menuItem}
+                onSelect={() =>
+                  store.run('Not now', (d, env) =>
+                    cmd.setWhen(d, env, [project.id], { kind: 'later' }),
+                  )
+                }
+              >
+                <Hourglass size={14} /> Not now
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 className={menuItem}
@@ -150,9 +161,9 @@ export function ProjectPage() {
             cmd.updateProject(d, env, project.id, { notes: ev.target.value }),
           )
         }
-        className="mb-2 w-full resize-none bg-transparent text-text-secondary outline-none"
+        className="mb-2 w-full resize-none bg-transparent pl-[calc(var(--row-leading-slot)+var(--row-glyph-spacing))] text-text-secondary outline-none"
       />
-      <div className="mb-4 flex gap-2 text-sm text-text-secondary">
+      <div className="mb-4 -ml-2 flex gap-2 pl-[calc(var(--row-leading-slot)+var(--row-glyph-spacing))] text-sm text-text-secondary">
         <WhenPicker
           ids={[project.id]}
           trigger={
@@ -199,70 +210,73 @@ export function ProjectPage() {
 
       {view.headings.map(({ heading, todos }) => (
         <section key={heading.id}>
-          <div className="mt-6 mb-1 flex items-center gap-2 border-b border-hairline pb-1">
-            <input
-              value={heading.title}
-              aria-label="Heading"
-              onChange={(ev) =>
-                store.run('Rename Heading', (d, env) =>
-                  cmd.updateHeading(d, env, heading.id, {
-                    title: ev.target.value,
-                  }),
-                )
-              }
-              className="min-w-0 flex-1 bg-transparent font-serif text-[15px] font-semibold text-accent outline-none"
-            />
-            <button
-              type="button"
-              className="text-xs text-text-secondary hover:text-text"
-              onClick={() =>
-                startNewTodo(store, {
-                  list: 'project',
-                  projectId: project.id,
-                  headingId: heading.id,
-                })
-              }
-            >
-              Add
-            </button>
-            <button
-              type="button"
-              className="text-xs text-text-secondary hover:text-text"
-              onClick={() => {
-                const next = store.run('Convert Heading to Project', (d, env) =>
-                  cmd.convertHeadingToProject(d, env, heading.id),
-                )
-                void navigate({
-                  to: '/project/$projectId',
-                  params: { projectId: next.id },
-                })
-              }}
-            >
-              Convert
-            </button>
-            <button
-              type="button"
-              className="text-xs text-text-secondary hover:text-text"
-              onClick={() =>
-                store.run('Archive Heading', (d, env) =>
-                  cmd.updateHeading(d, env, heading.id, { archived: true }),
-                )
-              }
-            >
-              Archive
-            </button>
-            <button
-              type="button"
-              aria-label="Delete heading"
-              className="text-text-secondary hover:text-deadline"
-              onClick={() =>
-                store.run('Delete Heading', (d, env) =>
-                  cmd.deleteHeading(d, env, heading.id),
-                )
-              }
-            >
-              <Trash2 size={13} />
-            </button>
+          <div className="mt-6 mb-1 border-b border-hairline">
+            <div className="flex items-center gap-2 pb-1 pl-[calc(var(--row-leading-slot)+var(--row-glyph-spacing))]">
+              <input
+                value={heading.title}
+                aria-label="Heading"
+                onChange={(ev) =>
+                  store.run('Rename Heading', (d, env) =>
+                    cmd.updateHeading(d, env, heading.id, {
+                      title: ev.target.value,
+                    }),
+                  )
+                }
+                className="min-w-0 flex-1 bg-transparent font-serif text-[15px] font-semibold text-accent outline-none"
+              />
+              <button
+                type="button"
+                className="text-xs text-text-secondary hover:text-text"
+                onClick={() =>
+                  startNewTodo(store, {
+                    list: 'project',
+                    projectId: project.id,
+                    headingId: heading.id,
+                  })
+                }
+              >
+                Add
+              </button>
+              <button
+                type="button"
+                className="text-xs text-text-secondary hover:text-text"
+                onClick={() => {
+                  const next = store.run(
+                    'Convert Heading to Project',
+                    (d, env) => cmd.convertHeadingToProject(d, env, heading.id),
+                  )
+                  void navigate({
+                    to: '/project/$projectId',
+                    params: { projectId: next.id },
+                  })
+                }}
+              >
+                Convert
+              </button>
+              <button
+                type="button"
+                className="text-xs text-text-secondary hover:text-text"
+                onClick={() =>
+                  store.run('Archive Heading', (d, env) =>
+                    cmd.updateHeading(d, env, heading.id, { archived: true }),
+                  )
+                }
+              >
+                Archive
+              </button>
+              <button
+                type="button"
+                aria-label="Delete heading"
+                className="text-text-secondary hover:text-deadline"
+                onClick={() =>
+                  store.run('Delete Heading', (d, env) =>
+                    cmd.deleteHeading(d, env, heading.id),
+                  )
+                }
+              >
+                <Trash2 size={13} />
+              </button>
+            </div>
           </div>
           <ItemList
             items={todos}

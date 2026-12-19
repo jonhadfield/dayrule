@@ -33,7 +33,7 @@ export function AreaPage() {
               cmd.renameArea(d, env, area.id, ev.target.value),
             )
           }
-          className="w-full bg-transparent outline-none"
+          className="w-full bg-transparent outline-none placeholder:text-text-secondary"
         />
       }
       newTodo={{ placement: { list: 'area', areaId: area.id } }}
