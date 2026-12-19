@@ -77,7 +77,7 @@ function QuickEntry() {
             <button
               type="submit"
               disabled={!title.trim()}
-              className="rounded-[6px] px-3 py-1.5 text-accent disabled:opacity-40"
+              className="rounded-[6px] px-3 py-1.5 text-accent disabled:text-text-secondary"
             >
               Add
             </button>

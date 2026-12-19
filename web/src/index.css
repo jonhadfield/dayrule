@@ -64,6 +64,17 @@ body {
   background-clip: padding-box;
 }
 
+::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Chromium can paint these fixed layers through a modal overlay even
+   when hit-testing puts the overlay on top. Hide them while a dialog is open. */
+body:has([role='dialog'][data-state='open']) .bottom-chrome {
+  visibility: hidden;
+}
+
 @media (min-width: 900px) {
   body {
     font-size: 15px;

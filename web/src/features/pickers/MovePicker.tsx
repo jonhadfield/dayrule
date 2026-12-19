@@ -45,7 +45,7 @@ export function MovePanel({
       onClick={() => move(target)}
     >
       {icon}
-      <span className="truncate">{label || 'Untitled'}</span>
+      <span className="truncate">{label}</span>
     </button>
   )
 
@@ -66,16 +66,21 @@ export function MovePanel({
             (p) => !p.areaId || !areas[p.areaId] || areas[p.areaId]?.trashedAt,
           )
           .map((p) =>
-            row(p.id, <Progress {...projectProgress(e, p.id)} />, p.title, {
-              kind: 'project',
-              projectId: p.id,
-            }),
+            row(
+              p.id,
+              <Progress {...projectProgress(e, p.id)} />,
+              p.title || 'New Project',
+              {
+                kind: 'project',
+                projectId: p.id,
+              },
+            ),
           )}
         {liveAreas.map((a) => [
           row(
             a.id,
             <Box size={16} className="text-text-secondary" />,
-            a.title,
+            a.title || 'New Area',
             { kind: 'area', areaId: a.id },
           ),
           ...live
@@ -84,7 +89,7 @@ export function MovePanel({
               row(
                 p.id,
                 <Progress {...projectProgress(e, p.id)} />,
-                p.title,
+                p.title || 'New Project',
                 { kind: 'project', projectId: p.id },
                 true,
               ),

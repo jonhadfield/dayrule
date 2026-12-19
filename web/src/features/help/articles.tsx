@@ -128,7 +128,11 @@ function Lists() {
       'ready',
     ],
     ['Done', 'Everything you’ve completed, newest first.', 'done'],
-    ['Trash', 'Deleted to-dos and projects, until you empty it.', 'muted'],
+    [
+      'Trash',
+      'Deleted to-dos, projects and areas, until you empty it.',
+      'muted',
+    ],
   ]
   return (
     <>
@@ -421,6 +425,11 @@ function Projects() {
         <K>New Project</K> or <K>New Area</K>. Give it a name. Add to-dos inside
         it with <K>Add</K>.
       </P>
+      <P>
+        On a computer, right-click a project or area in the sidebar for more. A
+        project can add a heading, complete, go to Not now, convert to a to-do,
+        or move to Trash. An area can add a project or move to Trash.
+      </P>
       <H2>Headings</H2>
       <P>
         In a project, add headings to split it into stages (<K>Shift</K>{' '}
@@ -428,8 +437,8 @@ function Projects() {
       </P>
       <H2>Finishing</H2>
       <P>
-        The circle next to a project fills in as you complete its to-dos.
-        Complete the project itself and everything left in it is completed too.
+        The bar next to a project fills in as you complete its to-dos. Complete
+        the project itself and everything left in it is completed too.
       </P>
       <Tip>
         Move a to-do into a project with Move, or drag it onto the project in

@@ -219,7 +219,7 @@ export function TodoRow({
           </div>
           {showContainer && container && (
             <div className="truncate text-xs text-text-secondary">
-              {container.title || 'Untitled'}
+              {container.title || (todo.projectId ? 'New Project' : 'New Area')}
             </div>
           )}
         </div>

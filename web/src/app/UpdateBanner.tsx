@@ -9,7 +9,7 @@ export function UpdateBanner() {
   return (
     <div
       role="status"
-      className="fixed inset-x-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-[8px] border border-hairline bg-bg px-4 py-3 text-sm shadow-lg"
+      className="bottom-chrome fixed inset-x-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-[8px] border border-hairline bg-bg px-4 py-3 text-sm shadow-lg"
       style={{ bottom: 'calc(env(safe-area-inset-bottom) + 84px)' }}
     >
       <span className="flex-1">A new version of Dayrule is ready.</span>
