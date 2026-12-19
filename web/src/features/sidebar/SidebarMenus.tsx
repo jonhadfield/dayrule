@@ -37,11 +37,15 @@ export function ProjectMenu({
         <ContextMenu.Content className="z-50 min-w-[200px] rounded-[8px] border border-hairline bg-bg p-1 text-sm shadow-lg">
           <ContextMenu.Item
             className={item}
-            onSelect={() =>
+            onSelect={() => {
               store.run('New Heading', (d, env) =>
                 cmd.createHeading(d, env, projectId, 'New Heading'),
               )
-            }
+              void navigate({
+                to: '/project/$projectId',
+                params: { projectId },
+              })
+            }}
           >
             Add Heading
           </ContextMenu.Item>

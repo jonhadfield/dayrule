@@ -3,6 +3,7 @@ import {
   Check,
   Ellipsis,
   Heading as HeadingIcon,
+  Hourglass,
   ListTodo,
   Trash2,
 } from 'lucide-react'
@@ -57,7 +58,7 @@ export function ProjectPage() {
               cmd.updateProject(d, env, project.id, { title: ev.target.value }),
             )
           }
-          className="w-full bg-transparent outline-none"
+          className="w-full bg-transparent outline-none placeholder:text-text-secondary"
         />
       }
       newTodo={{ placement: { list: 'project', projectId: project.id } }}
@@ -110,6 +111,16 @@ export function ProjectPage() {
                 {project.status === 'open'
                   ? 'Complete Project'
                   : 'Reopen Project'}
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                className={menuItem}
+                onSelect={() =>
+                  store.run('Not now', (d, env) =>
+                    cmd.setWhen(d, env, [project.id], { kind: 'later' }),
+                  )
+                }
+              >
+                <Hourglass size={14} /> Not now
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 className={menuItem}

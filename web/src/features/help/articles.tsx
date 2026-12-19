@@ -421,6 +421,11 @@ function Projects() {
         <K>New Project</K> or <K>New Area</K>. Give it a name. Add to-dos inside
         it with <K>Add</K>.
       </P>
+      <P>
+        On a computer, right-click a project or area in the sidebar for more. A
+        project can add a heading, complete, go to Not now, convert to a to-do,
+        or move to Trash. An area can add a project or move to Trash.
+      </P>
       <H2>Headings</H2>
       <P>
         In a project, add headings to split it into stages (<K>Shift</K>{' '}

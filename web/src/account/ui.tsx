@@ -35,20 +35,24 @@ export function AuthShell({
         )}
         {children}
         {productIntro && (
-          <p className="mt-8 text-sm text-text-secondary">
-            <a
-              href={APP_STORE_URL}
-              className="text-accent hover:underline"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Apps for iPhone, iPad and Mac
-            </a>{' '}
-            on the App Store ·{' '}
-            <a href="/help" className="text-accent hover:underline">
-              How it works
-            </a>
-          </p>
+          <div className="mt-8 text-sm text-text-secondary">
+            <p>
+              <a
+                href={APP_STORE_URL}
+                className="text-accent hover:underline"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Apps for iPhone, iPad and Mac
+              </a>{' '}
+              on the App Store
+            </p>
+            <p className="mt-1">
+              <a href="/help" className="text-accent hover:underline">
+                How it works
+              </a>
+            </p>
+          </div>
         )}
         <p className="mt-10 text-xs text-text-secondary">
           <a href="/help" className="hover:underline">

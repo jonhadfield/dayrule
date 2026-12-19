@@ -167,7 +167,7 @@ function AddButton({ onAdd }: { onAdd: () => void }) {
       aria-label="Add to-do"
       title="Add to-do (N) · drag into the list to place it"
       onClick={onAdd}
-      className={`fixed bottom-[max(env(safe-area-inset-bottom),20px)] left-1/2 z-30 flex -translate-x-1/2 touch-none items-center gap-1.5 rounded-full bg-text px-5 py-2.5 font-medium text-bg shadow-md hover:bg-accent md:left-[calc(50%+(var(--sidebar-width)/2))] ${isDragging ? 'opacity-40' : ''}`}
+      className={`bottom-chrome fixed bottom-[max(env(safe-area-inset-bottom),20px)] left-1/2 z-30 flex -translate-x-1/2 touch-none items-center gap-1.5 rounded-full bg-text px-5 py-2.5 font-medium text-bg shadow-md hover:bg-accent md:left-[calc(50%+(var(--sidebar-width)/2))] ${isDragging ? 'opacity-40' : ''}`}
     >
       <Plus size={18} /> Add
     </button>
