@@ -112,7 +112,7 @@ export function Remember({
     <label className="mb-4 flex items-start gap-2 text-sm">
       <input
         type="checkbox"
-        className="mt-1"
+        className="mt-1 size-4 accent-accent"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />

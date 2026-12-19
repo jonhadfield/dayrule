@@ -128,7 +128,11 @@ function Lists() {
       'ready',
     ],
     ['Done', 'Everything you’ve completed, newest first.', 'done'],
-    ['Trash', 'Deleted to-dos and projects, until you empty it.', 'muted'],
+    [
+      'Trash',
+      'Deleted to-dos, projects and areas, until you empty it.',
+      'muted',
+    ],
   ]
   return (
     <>
@@ -433,8 +437,8 @@ function Projects() {
       </P>
       <H2>Finishing</H2>
       <P>
-        The circle next to a project fills in as you complete its to-dos.
-        Complete the project itself and everything left in it is completed too.
+        The bar next to a project fills in as you complete its to-dos. Complete
+        the project itself and everything left in it is completed too.
       </P>
       <Tip>
         Move a to-do into a project with Move, or drag it onto the project in

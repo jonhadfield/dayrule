@@ -145,7 +145,9 @@ export function SectionHeading({
     <h2
       className={`mt-6 mb-1 border-b border-hairline pb-1 text-[13px] font-semibold ${color}`}
     >
-      {children}
+      <span className="block pl-[calc(var(--row-leading-slot)+var(--row-glyph-spacing))]">
+        {children}
+      </span>
     </h2>
   )
 }

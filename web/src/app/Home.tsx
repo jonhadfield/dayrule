@@ -10,7 +10,7 @@ export function Home() {
   if (isDesktop) return <Navigate to="/today" replace />
   return (
     <div className="flex h-dvh flex-col bg-bg pt-[env(safe-area-inset-top)]">
-      <div className="flex items-center px-5 pt-5">
+      <div className="flex items-center px-3 pt-5">
         <h1 className="flex-1 font-serif text-[34px] font-semibold tracking-tight">
           Dayrule
         </h1>

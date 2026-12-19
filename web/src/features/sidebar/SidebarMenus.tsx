@@ -2,6 +2,14 @@ import { useNavigate } from '@tanstack/react-router'
 import { ContextMenu } from 'radix-ui'
 import type { ReactNode } from 'react'
 import {
+  Check,
+  FolderPlus,
+  Heading as HeadingIcon,
+  Hourglass,
+  ListTodo,
+  Trash2,
+} from 'lucide-react'
+import {
   useAllEntities,
   useEntityStore,
   useListContext,
@@ -10,7 +18,10 @@ import { homeOf } from '../../domain/find'
 import * as cmd from '../../store/commands'
 
 const item =
-  'flex cursor-default items-center justify-between gap-6 rounded-[6px] px-2 py-1.5 outline-none data-[highlighted]:bg-sidebar'
+  'flex cursor-default items-center gap-2 rounded-[6px] px-2 py-1.5 outline-none data-[highlighted]:bg-sidebar'
+
+const menu =
+  'z-50 min-w-[200px] rounded-[12px] border border-hairline bg-bg p-1 text-sm shadow-lg'
 
 /**
  * Right-click menus for sidebar projects and areas (desktop). Actions match
@@ -34,7 +45,7 @@ export function ProjectMenu({
     <ContextMenu.Root>
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
       <ContextMenu.Portal>
-        <ContextMenu.Content className="z-50 min-w-[200px] rounded-[8px] border border-hairline bg-bg p-1 text-sm shadow-lg">
+        <ContextMenu.Content className={menu}>
           <ContextMenu.Item
             className={item}
             onSelect={() => {
@@ -47,7 +58,7 @@ export function ProjectMenu({
               })
             }}
           >
-            Add Heading
+            <HeadingIcon size={14} /> Add Heading
           </ContextMenu.Item>
           <ContextMenu.Item
             className={item}
@@ -66,6 +77,7 @@ export function ProjectMenu({
               )
             }
           >
+            <Check size={14} />{' '}
             {project.status === 'open' ? 'Complete Project' : 'Reopen Project'}
           </ContextMenu.Item>
           <ContextMenu.Item
@@ -76,7 +88,7 @@ export function ProjectMenu({
               )
             }
           >
-            Not now
+            <Hourglass size={14} /> Not now
           </ContextMenu.Item>
           <ContextMenu.Item
             className={item}
@@ -89,7 +101,7 @@ export function ProjectMenu({
               })
             }}
           >
-            Convert to To-Do
+            <ListTodo size={14} /> Convert to To-Do
           </ContextMenu.Item>
           <ContextMenu.Item
             className={`${item} text-deadline`}
@@ -100,7 +112,7 @@ export function ProjectMenu({
               void navigate({ to: '/' })
             }}
           >
-            Move to Trash
+            <Trash2 size={14} /> Move to Trash
           </ContextMenu.Item>
         </ContextMenu.Content>
       </ContextMenu.Portal>
@@ -124,7 +136,7 @@ export function AreaMenu({
     <ContextMenu.Root>
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
       <ContextMenu.Portal>
-        <ContextMenu.Content className="z-50 min-w-[200px] rounded-[8px] border border-hairline bg-bg p-1 text-sm shadow-lg">
+        <ContextMenu.Content className={menu}>
           <ContextMenu.Item
             className={item}
             onSelect={() => {
@@ -137,7 +149,7 @@ export function AreaMenu({
               })
             }}
           >
-            New Project
+            <FolderPlus size={14} /> New Project
           </ContextMenu.Item>
           <ContextMenu.Item
             className={`${item} text-deadline`}
@@ -148,7 +160,7 @@ export function AreaMenu({
               void navigate({ to: '/' })
             }}
           >
-            Move to Trash
+            <Trash2 size={14} /> Move to Trash
           </ContextMenu.Item>
         </ContextMenu.Content>
       </ContextMenu.Portal>
