@@ -42,6 +42,10 @@ From `server/`:
   no database and `/api/health` reports `"database": "unconfigured"`.
 - `go run ./cmd/dayrule …` — local CLI / `mcp` (needs `DAYRULE_EMAIL` and
   `DAYRULE_PASSWORD`; see `docs/cli-mcp.md`).
+- `go run ./cmd/seed-agent` — local encrypted sample vault (Kitchen project
+  and lists). Uses `DAYRULE_CREDS` or `DAYRULE_EMAIL` / `DAYRULE_PASSWORD`.
+  Defaults to `http://localhost:8080`; refuses `dayrule.app` unless
+  `-allow-production`.
 - `go test ./...`, `go vet ./...`, `golangci-lint run ./...`.
 - `go run ./cmd/migrate status|up|down` — needs `DATABASE_URL_UNPOOLED`.
 - `go run ./cmd/invite [n]` — prints n single-use invite codes; needs only

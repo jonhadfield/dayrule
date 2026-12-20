@@ -127,6 +127,11 @@ func (s *Session) patchOpenTodo(
 	return t, nil
 }
 
+// PushNew encrypts a new entity and pushes it with baseSeq 0.
+func (s *Session) PushNew(ctx context.Context, key string, val map[string]any) (int64, error) {
+	return s.pushNew(ctx, key, val)
+}
+
 func (s *Session) pushNew(ctx context.Context, key string, val map[string]any) (int64, error) {
 	return s.push(ctx, key, 0, val)
 }
