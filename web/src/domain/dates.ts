@@ -4,17 +4,32 @@
 // as 2026/10/04, and short typed dates read as month/day, so "10/4" is
 // 4 October. Weeks start on Monday.
 
-import { addDays, addMonths, addWeeks, format, isValid, parse } from 'date-fns'
+import { addDays, addMonths, addWeeks, format, isValid } from 'date-fns'
 import type { LocalDate } from './types'
 
 const LOCAL_DATE = 'yyyy-MM-dd'
+const LOCAL_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/
 
 export function toLocalDate(d: Date): LocalDate {
   return format(d, LOCAL_DATE)
 }
 
 export function fromLocalDate(s: LocalDate): Date {
-  return parse(s, LOCAL_DATE, new Date(0))
+  const m = LOCAL_DATE_RE.exec(s)
+  if (!m) return new Date(NaN)
+  const y = Number(m[1])
+  const month = Number(m[2])
+  const day = Number(m[3])
+  const date = new Date(y, month - 1, day)
+  // Reject overflow such as 2026-02-31.
+  if (
+    date.getFullYear() !== y ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return new Date(NaN)
+  }
+  return date
 }
 
 export function addLocalDays(s: LocalDate, days: number): LocalDate {
