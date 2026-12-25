@@ -184,3 +184,13 @@ func Reminder(to, localTime string) Message {
 	return Message{To: to, Subject: "Dayrule reminder for " + localTime, Text: fmt.Sprintf(
 		"You have a reminder for %s in Dayrule. Open https://dayrule.app to see it.\n\nWe can't tell you what it's for, because we can't see your data.\n\nTurn email reminders off in Dayrule under Account → Reminders.\n", localTime)}
 }
+
+// OwnerSignupNotify tells the operator a new account was created.
+// redacted must already be RedactAddress output (never a raw address).
+func OwnerSignupNotify(to, redacted string) Message {
+	body := "A new Dayrule account was created.\n"
+	if redacted != "" {
+		body = fmt.Sprintf("A new Dayrule account was created for %s.\n", redacted)
+	}
+	return Message{To: to, Subject: "New Dayrule signup", Text: body}
+}
