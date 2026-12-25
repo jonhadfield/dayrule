@@ -2,10 +2,27 @@ import { describe, expect, it } from 'vitest'
 import {
   addLocalDays,
   formatDisplayDate,
+  fromLocalDate,
   parseWhen,
   roundToQuarter,
   toLocalDate,
 } from './dates'
+
+describe('fromLocalDate', () => {
+  it('reads a local calendar date without a timezone shift', () => {
+    const d = fromLocalDate('2026-10-04')
+    expect(d.getFullYear()).toBe(2026)
+    expect(d.getMonth()).toBe(9)
+    expect(d.getDate()).toBe(4)
+  })
+
+  it.each(['2026/10/04', '2026-02-31', '2026-13-01', '2026-10-4'])(
+    'rejects %s',
+    (value) => {
+      expect(Number.isNaN(fromLocalDate(value).getTime())).toBe(true)
+    },
+  )
+})
 
 describe('roundToQuarter', () => {
   it.each([
