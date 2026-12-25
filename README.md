@@ -59,12 +59,14 @@ Playwright e2e needs a throwaway Postgres database and Go — see `AGENTS.md`.
 
 Full model: [`docs/threat-model.md`](docs/threat-model.md).
 
+Run your own copy on Vercel, Neon, and Resend: [`docs/self-host.md`](docs/self-host.md).
+
 ## Repository layout
 
 - `web/` — PWA
 - `server/` — API, migrations, CLI/MCP
 - `tools/things-export/` — optional read-only Mac exporter for Things 3 JSON
-- `docs/` — threat model, firewall notes, shared vectors
+- `docs/` — threat model, firewall notes, shared vectors, [self-hosting](docs/self-host.md)
 
 Agent and contributor conventions: [`AGENTS.md`](AGENTS.md).
 
