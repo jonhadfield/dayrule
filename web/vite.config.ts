@@ -122,6 +122,22 @@ function productionHeaders(): Record<string, string> {
   return Object.fromEntries(global?.headers.map((h) => [h.key, h.value]) ?? [])
 }
 
+// E2E serves HTTPS so WebKit will keep the Secure session cookie. Local
+// `pnpm dev` stays HTTP. Certs are throwaway files under e2e/.out.
+function e2eHttps(): { key: Buffer; cert: Buffer } | undefined {
+  if (process.env.DAYRULE_E2E_HTTPS !== '1') return undefined
+  const key = process.env.DAYRULE_E2E_TLS_KEY
+  const cert = process.env.DAYRULE_E2E_TLS_CERT
+  if (!key || !cert) {
+    throw new Error(
+      'DAYRULE_E2E_HTTPS needs DAYRULE_E2E_TLS_KEY and DAYRULE_E2E_TLS_CERT',
+    )
+  }
+  return { key: readFileSync(key), cert: readFileSync(cert) }
+}
+
+const https = e2eHttps()
+
 // https://vite.dev/config/
 export default defineConfig({
   preview: {
@@ -129,6 +145,7 @@ export default defineConfig({
     // Same as `server.proxy`: e2e against vite preview (service worker) and
     // local `pnpm preview` need the Go API.
     proxy: { '/api': 'http://localhost:8080' },
+    ...(https ? { https } : {}),
   },
   // Help and legal are separate entries so their copy stays out of the app’s
   // initial JS (decision 24) while every script remains SRI-covered (§10.7).
@@ -228,6 +245,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:8080',
     },
+    ...(https ? { https } : {}),
   },
   test: {
     environment: 'jsdom',

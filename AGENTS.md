@@ -34,7 +34,9 @@ From the repo root:
   `E2E_DATABASE_URL` pointing at a **throwaway** Postgres database (it is
   migrated and filled with test accounts), e.g. the local test container's
   `postgres://postgres:test@localhost:55432/dayrule_e2e?sslmode=disable`
-  after `CREATE DATABASE dayrule_e2e`. Ports 8080 and 5199 must be free.
+  after `CREATE DATABASE dayrule_e2e`. Ports 8080, 5199 and 4173 must be free.
+  The Vite e2e server uses HTTPS with a throwaway localhost certificate so
+  WebKit keeps the Secure session cookie.
 
 From `server/`:
 
