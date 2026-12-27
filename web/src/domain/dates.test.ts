@@ -100,6 +100,12 @@ describe('parseWhen', () => {
     expect(parseWhen('sun', today)).toEqual(date('2026-10-11'))
   })
 
+  it('clamps "in N months" to the last day of a short month', () => {
+    expect(parseWhen('in 1 month', new Date(2026, 0, 31))).toEqual(
+      date('2026-02-28'),
+    )
+  })
+
   it.each(['', 'xyz', '2026/13/01', '2/30', '31 feb', 'to', 'in 3 years'])(
     'rejects %j',
     (input) => {

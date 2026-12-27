@@ -4,14 +4,32 @@
 // as 2026/10/04, and short typed dates read as month/day, so "10/4" is
 // 4 October. Weeks start on Monday.
 
-import { addDays, addMonths, addWeeks, format, isValid } from 'date-fns'
 import type { LocalDate } from './types'
 
-const LOCAL_DATE = 'yyyy-MM-dd'
 const LOCAL_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/
 
+function pad2(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
 export function toLocalDate(d: Date): LocalDate {
-  return format(d, LOCAL_DATE)
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+}
+
+/** Advance a local Date by whole calendar days (no timezone shift). */
+export function addDays(d: Date, days: number): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days)
+}
+
+/**
+ * Advance a local Date by whole calendar months, clamping to the last day
+ * of a short month (31 January + 1 month → 28/29 February).
+ */
+export function addMonths(d: Date, months: number): Date {
+  const day = d.getDate()
+  const start = new Date(d.getFullYear(), d.getMonth() + months, 1)
+  const last = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate()
+  return new Date(start.getFullYear(), start.getMonth(), Math.min(day, last))
 }
 
 export function fromLocalDate(s: LocalDate): Date {
@@ -50,7 +68,8 @@ export function roundToQuarter(time: string): string {
 
 /** Display form: 2026/10/04. */
 export function formatDisplayDate(s: LocalDate): string {
-  return format(fromLocalDate(s), 'yyyy/MM/dd')
+  const d = fromLocalDate(s)
+  return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`
 }
 
 export type WhenResult =
@@ -99,7 +118,6 @@ function mondayIndex(d: Date): number {
 function validDate(y: number, m: number, d: number): LocalDate | null {
   const date = new Date(y, m - 1, d)
   if (
-    !isValid(date) ||
     date.getFullYear() !== y ||
     date.getMonth() !== m - 1 ||
     date.getDate() !== d
@@ -151,7 +169,7 @@ export function parseWhen(input: string, today: Date): WhenResult | null {
     const n = Number(inN[1])
     const unit = inN[2] ?? ''
     if (unit.startsWith('day')) return date(addDays(today, n))
-    if (unit.startsWith('week')) return date(addWeeks(today, n))
+    if (unit.startsWith('week')) return date(addDays(today, n * 7))
     return date(addMonths(today, n))
   }
 
