@@ -4,13 +4,26 @@
 
 import {
   addDays,
+  addLocalDays,
   addMonths,
-  addYears,
-  differenceInCalendarDays,
-  getDaysInMonth,
-} from 'date-fns'
-import { addLocalDays, fromLocalDate, toLocalDate } from './dates'
+  fromLocalDate,
+  toLocalDate,
+} from './dates'
 import type { LocalDate, Repeat } from './types'
+
+function addYears(d: Date, years: number): Date {
+  return addMonths(d, years * 12)
+}
+
+function getDaysInMonth(d: Date): number {
+  return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()
+}
+
+/** Whole local calendar days from `b` to `a`, ignoring clock time and DST. */
+function differenceInCalendarDays(a: Date, b: Date): number {
+  const utc = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
+  return Math.round((utc(a) - utc(b)) / 86_400_000)
+}
 
 /** Monday = 0 … Sunday = 6. */
 function weekday(d: Date): number {

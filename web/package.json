@@ -27,7 +27,6 @@
     "@scure/bip39": "^2.5.0",
     "@tanstack/react-router": "^1.171.0",
     "comlink": "^4.4.2",
-    "date-fns": "^4.4.0",
     "dexie": "^4.4.7",
     "fractional-indexing": "^4.0.0",
     "libsodium-wrappers-sumo": "^0.8.4",
